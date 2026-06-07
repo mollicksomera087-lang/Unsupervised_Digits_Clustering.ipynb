@@ -1,0 +1,62 @@
+
+
+from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=10, random_state=0)
+kmeans.fit(digits.data)
+clusters = kmeans.labels_
+print(kmeans.cluster_centers_.shape)
+
+from sklearn.datasets import load_digits
+
+digits = load_digits()
+print(digits.data.shape)
+
+
+
+
+from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=10, random_state=0)
+kmeans.fit(digits.data)
+clusters = kmeans.labels_
+print(kmeans.cluster_centers_.shape)
+
+centers = kmeans.cluster_centers_.reshape(10, 8, 8)
+print(centers[0].shape)
+
+from sklearn.decomposition import PCA
+
+pca = PCA(n_components=2, random_state=0)
+reduced_data = pca.fit_transform(digits.data)
+print(reduced_data.shape)
+
+kmeans_reduced = KMeans(n_clusters=10, random_state=0)
+clusters = kmeans_reduced.fit_predict(reduced_data)
+print(clusters[:10])
+
+from scipy.stats import mode
+
+labels_map = {}
+for i in range(10):
+    labels_map[i] = mode(digits.target[clusters == i], keepdims=True).mode[0]
+print(labels_map)
+
+import numpy as np
+
+pred_labels = np.array([labels_map[c] for c in clusters])
+print(pred_labels[:10])
+
+from sklearn.metrics import accuracy_score
+
+accuracy = accuracy_score(digits.target, pred_labels)
+print(accuracy)
+
+from sklearn.metrics import confusion_matrix
+
+cm = confusion_matrix(digits.target, pred_labels)
+print(cm)
+
+from sklearn.metrics import classification_report
+
+print(classification_report(digits.target, pred_labels))
